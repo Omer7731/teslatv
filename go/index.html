@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TeslaTV</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b0b0c; color: #eee; font: 22px/1.5 system-ui, sans-serif; text-align: center; }
+  a { color: #9cf; }
+  .s { color: #999; font-size: 16px; }
+</style>
+</head>
+<body>
+<div>
+  <p id="m">מעבירים ל־TeslaTV…</p>
+  <p class="s" id="s"></p>
+</div>
+<script>
+// Reads the server's current address (updated by the home server) and goes there.
+(function () {
+  var m = document.getElementById('m'), s = document.getElementById('s');
+  function fail(t) { m.textContent = t; s.innerHTML = '<a href="">לנסות שוב</a>'; }
+  fetch('url.txt?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+    .then(function (u) {
+      u = u.trim();
+      if (!/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+\/?$/i.test(u)) throw 0;
+      location.replace(u.replace(/\/$/, '') + '/' + location.hash);
+    })
+    .catch(function () { fail('השרת עדיין לא פרסם כתובת. נסו שוב בעוד דקה.'); });
+})();
+</script>
+</body>
+</html>
